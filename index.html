@@ -1,0 +1,3859 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreeDrive — by Amanulla Emon (Amon) | Private Telegram Cloud Storage for Android</title>
+  <meta name="description" content="Portfolio of Amanulla Emon (Amon), Android developer and Japanese Studies student at the University of Dhaka. Featuring FreeDrive: a free, ad-free Android app turning your Telegram account into organized cloud storage.">
+  <meta name="author" content="Amanulla Emon (Amon)">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#000000" id="theme-color-meta">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FreeDrive — Built by Amanulla Emon (Amon)">
+  <meta property="og:description" content="A free, ad-free Android cloud drive powered by your own Telegram account. Unlimited folders, custom colors, AES-256 vault, large-file splitting, and auto-backup.">
+  <meta property="og:site_name" content="Amanulla Emon — FreeDrive">
+  <!-- Replace with your deployed domain and social share image URL -->
+  <!-- <meta property="og:url" content="https://amanullaemon04.github.io/"> -->
+  <!-- <meta property="og:image" content="https://amanullaemon04.github.io/og-freedrive.png"> -->
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FreeDrive — Built by Amanulla Emon (Amon)">
+  <meta name="twitter:description" content="Free Android app turning your own Telegram account into structured cloud storage. Built with Kotlin, Jetpack Compose, TDLib, and Room.">
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000000'/%3E%3Cpath d='M9 21h14a4.5 4.5 0 0 0 .8-8.93A6 6 0 0 0 12 10.7a4.2 4.2 0 0 0-3 10.3Z' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M16 20v-7m0 0-3 3m3-3 3 3' stroke='%23E53935' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <!-- Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Anti-flash Theme Loader -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('fd-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+          var meta = document.getElementById('theme-color-meta');
+          if (meta) meta.setAttribute('content', saved === 'light' ? '#FAFAFA' : '#000000');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Structured Data (Strictly Factual — No Ratings or Unverified Counts) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "Amanulla Emon",
+        "alternateName": "Amon",
+        "description": "Self-driven Android app developer and BSS student in Japanese Studies at the University of Dhaka.",
+        "email": "mailto:amanullaemon04@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Dhaka",
+          "addressCountry": "BD"
+        },
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Dhaka"
+        },
+        "sameAs": [
+          "https://github.com/amanullaemon04",
+          "https://facebook.com/amanullaemon.5",
+          "https://t.me/amanullaemon"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "FreeDrive",
+        "operatingSystem": "Android",
+        "applicationCategory": "UtilitiesApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "downloadUrl": "https://github.com/amanullaemon04/FreeDrive/releases/latest",
+        "author": {
+          "@type": "Person",
+          "name": "Amanulla Emon"
+        },
+        "description": "A free, ad-free Android app that uses your own Telegram account as cloud storage with unlimited folders, custom folder colors, channel linking, an AES-256 vault, large-file splitting, and auto-backup."
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — AMOLED DARK (DEFAULT) & LIGHT MODE
+    ============================================================ */
+    :root,
+    [data-theme="dark"] {
+      --bg: #000000;
+      --bg-elevated: #0A0A0C;
+      --bg-glass: rgba(13, 13, 16, 0.72);
+      --bg-glass-strong: rgba(10, 10, 12, 0.88);
+      --bg-subtle: rgba(255, 255, 255, 0.035);
+      --bg-subtle-hover: rgba(255, 255, 255, 0.065);
+      --text: #F5F5F7;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --accent: #E53935;
+      --accent-btn: #D32F2F;
+      --accent-btn-hover: #E53935;
+      --accent-text: #F0625D;
+      --accent-soft: rgba(229, 57, 53, 0.12);
+      --accent-border: rgba(229, 57, 53, 0.36);
+      --accent-glow: rgba(229, 57, 53, 0.24);
+      --grid-dot: rgba(255, 255, 255, 0.09);
+      --shadow-card: 0 18px 48px rgba(0, 0, 0, 0.65);
+      --phone-bezel: #161618;
+      --phone-ring: rgba(255, 255, 255, 0.14);
+      --phone-shadow: 0 36px 90px rgba(0, 0, 0, 0.92), 0 0 80px rgba(229, 57, 53, 0.14);
+      --placeholder-hatch: rgba(255, 255, 255, 0.04);
+      --modal-backdrop: rgba(0, 0, 0, 0.88);
+    }
+
+    [data-theme="light"] {
+      --bg: #FAFAFA;
+      --bg-elevated: #FFFFFF;
+      --bg-glass: rgba(255, 255, 255, 0.78);
+      --bg-glass-strong: rgba(250, 250, 250, 0.92);
+      --bg-subtle: rgba(17, 17, 17, 0.035);
+      --bg-subtle-hover: rgba(17, 17, 17, 0.065);
+      --text: #111113;
+      --text-secondary: #4B4B52;
+      --text-muted: #686870;
+      --border: rgba(17, 17, 19, 0.10);
+      --border-strong: rgba(17, 17, 19, 0.20);
+      --accent: #E53935;
+      --accent-btn: #C62828;
+      --accent-btn-hover: #B71C1C;
+      --accent-text: #C62828;
+      --accent-soft: rgba(229, 57, 53, 0.08);
+      --accent-border: rgba(198, 40, 40, 0.30);
+      --accent-glow: rgba(229, 57, 53, 0.14);
+      --grid-dot: rgba(17, 17, 19, 0.09);
+      --shadow-card: 0 14px 36px rgba(17, 17, 19, 0.06);
+      --phone-bezel: #242428;
+      --phone-ring: rgba(17, 17, 19, 0.18);
+      --phone-shadow: 0 32px 72px rgba(17, 17, 19, 0.18), 0 0 60px rgba(229, 57, 53, 0.10);
+      --placeholder-hatch: rgba(17, 17, 19, 0.035);
+      --modal-backdrop: rgba(17, 17, 19, 0.80);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 9999;
+      background: var(--accent-btn);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    /* Typography Helpers */
+    .font-display {
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 32px;
+      }
+    }
+
+    section {
+      position: relative;
+      padding: 84px 0;
+    }
+
+    @media (min-width: 1024px) {
+      section {
+        padding: 112px 0;
+      }
+    }
+
+    .section-divider {
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      max-width: 700px;
+      margin-bottom: 48px;
+    }
+
+    @media (min-width: 1024px) {
+      .section-header {
+        margin-bottom: 60px;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin-bottom: 16px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1.5px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: clamp(1rem, 1.4vw, 1.125rem);
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       BUTTONS & GLASS SURFACES
+    ============================================================ */
+    .glass-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      white-space: nowrap;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: var(--accent-btn);
+      color: #FFFFFF;
+      box-shadow: 0 8px 28px rgba(229, 57, 53, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-btn-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px rgba(229, 57, 53, 0.40);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle-hover);
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.85rem;
+    }
+
+    /* ============================================================
+       SCROLL PROGRESS BAR
+    ============================================================ */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 1200;
+      pointer-events: none;
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    /* ============================================================
+       HEADER / NAVIGATION
+    ============================================================ */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      border-bottom: 1px solid transparent;
+      transition: background-color 0.28s ease, border-color 0.28s ease, backdrop-filter 0.28s ease;
+    }
+
+    .site-header.scrolled {
+      background: var(--bg-glass-strong);
+      border-bottom-color: var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.025em;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: none;
+    }
+
+    @media (min-width: 480px) {
+      .brand-sub {
+        display: inline;
+      }
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    @media (min-width: 960px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1.5px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text);
+    }
+
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle-hover);
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    [data-theme="dark"] .icon-moon { display: none; }
+    [data-theme="dark"] .icon-sun { display: block; }
+    [data-theme="light"] .icon-sun { display: none; }
+    [data-theme="light"] .icon-moon { display: block; }
+
+    .nav-cta-desktop {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .nav-cta-desktop {
+        display: inline-flex;
+      }
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+    }
+
+    @media (min-width: 960px) {
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 16px 20px 24px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    @media (min-width: 960px) {
+      .mobile-drawer.open {
+        display: none;
+      }
+    }
+
+    .mobile-drawer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .mobile-drawer a.mobile-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .mobile-drawer a.mobile-nav-link:hover,
+    .mobile-drawer a.mobile-nav-link.active {
+      background: var(--bg-subtle-hover);
+      color: var(--text);
+    }
+
+    .mobile-drawer .btn {
+      width: 100%;
+    }
+
+    /* ============================================================
+       SECTION 1 — HERO + FLYING FILES ANIMATION + PHONE MOCKUP
+    ============================================================ */
+    .hero {
+      padding-top: 118px;
+      padding-bottom: 84px;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    @media (min-width: 1024px) {
+      .hero {
+        padding-top: 124px;
+        padding-bottom: 96px;
+      }
+    }
+
+    /* Minimal engineering dot grid & restrained focal red glow */
+    .hero-backdrop {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hero-dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 75% 65% at 62% 45%, #000 0%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 62% 45%, #000 0%, transparent 78%);
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: 10%;
+      right: -120px;
+      width: 620px;
+      height: 620px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 66%);
+      filter: blur(42px);
+      opacity: 0.75;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 48px;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-glass);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulse-ring 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse-ring {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.28); opacity: 0.65; }
+    }
+
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.65rem, 6.2vw, 4.75rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.042em;
+      margin-bottom: 22px;
+    }
+
+    .hero-title .accent-word {
+      color: var(--accent);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+      color: var(--text-secondary);
+      max-width: 540px;
+      line-height: 1.65;
+      margin-bottom: 34px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-meta-item svg {
+      width: 14px;
+      height: 14px;
+      color: var(--accent-text);
+    }
+
+    /* Hero Stage: Animated Files Flying Into Cloud + Phone Mockup */
+    .hero-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 540px;
+      padding: 16px 0;
+    }
+
+    .cloud-flight-layer {
+      position: absolute;
+      inset: -12px -24px;
+      pointer-events: none;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cloud-flight-svg {
+      width: 100%;
+      max-width: 560px;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .flight-track {
+      stroke: var(--border);
+      stroke-width: 1.25;
+      stroke-dasharray: 5 7;
+      fill: none;
+    }
+
+    .cloud-pulse-ring {
+      transform-origin: 280px 104px;
+      animation: cloud-intake 3.8s ease-out infinite;
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1.2;
+      opacity: 0;
+    }
+
+    .cloud-pulse-ring.delay {
+      animation-delay: 1.9s;
+    }
+
+    @keyframes cloud-intake {
+      0% { transform: scale(0.75); opacity: 0.55; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    /* Flying File Cards (CSS Motion Along Curved Arcs) */
+    .flying-file {
+      position: absolute;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text);
+      box-shadow: var(--shadow-card);
+      pointer-events: none;
+      opacity: 0;
+      white-space: nowrap;
+    }
+
+    .flying-file svg {
+      width: 14px;
+      height: 14px;
+      color: var(--accent-text);
+      flex-shrink: 0;
+    }
+
+    .flying-file.f1 {
+      left: 0%;
+      top: 66%;
+      animation: fly-in-left-low 6.4s cubic-bezier(0.32, 0.04, 0.22, 1) infinite;
+    }
+
+    .flying-file.f2 {
+      left: 4%;
+      top: 24%;
+      animation: fly-in-left-high 6.4s cubic-bezier(0.32, 0.04, 0.22, 1) 1.6s infinite;
+    }
+
+    .flying-file.f3 {
+      right: -2%;
+      top: 58%;
+      animation: fly-in-right-low 6.4s cubic-bezier(0.32, 0.04, 0.22, 1) 3.2s infinite;
+    }
+
+    .flying-file.f4 {
+      right: 2%;
+      top: 20%;
+      animation: fly-in-right-high 6.4s cubic-bezier(0.32, 0.04, 0.22, 1) 4.8s infinite;
+    }
+
+    @keyframes fly-in-left-low {
+      0% { transform: translate(-18px, 34px) scale(0.88) rotate(-7deg); opacity: 0; }
+      14% { opacity: 1; }
+      55% { transform: translate(62px, -98px) scale(0.92) rotate(-2deg); opacity: 0.95; }
+      82% { transform: translate(145px, -210px) scale(0.45) rotate(6deg); opacity: 0; }
+      100% { transform: translate(145px, -210px) scale(0.45); opacity: 0; }
+    }
+
+    @keyframes fly-in-left-high {
+      0% { transform: translate(-22px, 16px) scale(0.88) rotate(-5deg); opacity: 0; }
+      14% { opacity: 1; }
+      55% { transform: translate(68px, -38px) scale(0.92) rotate(1deg); opacity: 0.95; }
+      82% { transform: translate(148px, -68px) scale(0.45) rotate(5deg); opacity: 0; }
+      100% { transform: translate(148px, -68px) scale(0.45); opacity: 0; }
+    }
+
+    @keyframes fly-in-right-low {
+      0% { transform: translate(20px, 28px) scale(0.88) rotate(7deg); opacity: 0; }
+      14% { opacity: 1; }
+      55% { transform: translate(-58px, -84px) scale(0.92) rotate(2deg); opacity: 0.95; }
+      82% { transform: translate(-138px, -182px) scale(0.45) rotate(-5deg); opacity: 0; }
+      100% { transform: translate(-138px, -182px) scale(0.45); opacity: 0; }
+    }
+
+    @keyframes fly-in-right-high {
+      0% { transform: translate(18px, 14px) scale(0.88) rotate(5deg); opacity: 0; }
+      14% { opacity: 1; }
+      55% { transform: translate(-54px, -28px) scale(0.92) rotate(-1deg); opacity: 0.95; }
+      82% { transform: translate(-132px, -52px) scale(0.45) rotate(-4deg); opacity: 0; }
+      100% { transform: translate(-132px, -52px) scale(0.45); opacity: 0; }
+    }
+
+    /* Hide floating pills on very narrow viewports so text stays uncluttered */
+    @media (max-width: 440px) {
+      .flying-file {
+        display: none;
+      }
+    }
+
+    /* Cloud Node Badge above phone */
+    .cloud-node {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 0 32px var(--accent-glow);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .cloud-node svg {
+      width: 17px;
+      height: 17px;
+      color: var(--accent);
+    }
+
+    /* Realistic Android AMOLED Phone Mockup */
+    .phone-wrap {
+      position: relative;
+      z-index: 2;
+      margin-top: 54px;
+    }
+
+    .phone-frame {
+      width: 288px;
+      border-radius: 42px;
+      background: var(--phone-bezel);
+      padding: 10px;
+      border: 1px solid var(--phone-ring);
+      box-shadow: var(--phone-shadow);
+      position: relative;
+      transition: transform 0.4s ease;
+    }
+
+    @media (min-width: 640px) {
+      .phone-frame {
+        width: 304px;
+      }
+    }
+
+    .phone-frame:hover {
+      transform: translateY(-4px);
+    }
+
+    .phone-screen {
+      background: #000000;
+      color: #F5F5F7;
+      border-radius: 33px;
+      overflow: hidden;
+      padding: 14px 16px 16px;
+      min-height: 492px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      position: relative;
+    }
+
+    .phone-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      color: #A1A1AA;
+      margin-bottom: 16px;
+      padding: 0 4px;
+    }
+
+    .phone-punch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #141416;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .phone-appbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .phone-app-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .phone-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #E53935;
+    }
+
+    .phone-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(229, 57, 53, 0.38);
+      background: rgba(229, 57, 53, 0.14);
+      color: #F0625D;
+    }
+
+    .phone-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.72rem;
+      color: #71717A;
+      margin-bottom: 14px;
+    }
+
+    .phone-search svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    /* Interactive phone preview tabs */
+    .phone-panel {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .phone-panel.active {
+      display: flex;
+    }
+
+    .mock-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 11px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .mock-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .mock-icon svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .mock-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mock-title {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: #F5F5F7;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mock-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      color: #8E8E98;
+      margin-top: 2px;
+    }
+
+    .mock-vault-hero {
+      border-radius: 16px;
+      border: 1px solid rgba(229, 57, 53, 0.32);
+      background: rgba(229, 57, 53, 0.08);
+      padding: 18px 14px;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .mock-vault-hero svg {
+      width: 28px;
+      height: 28px;
+      color: #E53935;
+      margin: 0 auto 8px;
+    }
+
+    .mock-vault-hero .mock-title {
+      font-size: 0.85rem;
+    }
+
+    .mock-toggle {
+      width: 30px;
+      height: 17px;
+      border-radius: 999px;
+      background: #D32F2F;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .mock-toggle::after {
+      content: "";
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      top: 2px;
+      right: 2px;
+    }
+
+    .mock-toggle.off {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .mock-toggle.off::after {
+      right: auto;
+      left: 2px;
+      background: #A1A1AA;
+    }
+
+    .mock-bar {
+      height: 4px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .mock-bar-fill {
+      height: 100%;
+      width: 68%;
+      border-radius: 999px;
+      background: #E53935;
+    }
+
+    .phone-bottom-nav {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .phone-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.04em;
+      color: #8E8E98;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .phone-tab svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .phone-tab.active {
+      color: #F5F5F7;
+      background: rgba(229, 57, 53, 0.14);
+    }
+
+    .phone-tab.active svg {
+      color: #E53935;
+    }
+
+    .phone-caption {
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 14px;
+    }
+
+    /* ============================================================
+       SECTION 2 — FEATURES BENTO GRID
+    ============================================================ */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .bento-grid {
+        grid-template-columns: repeat(12, 1fr);
+        gap: 20px;
+      }
+
+      .span-7 { grid-column: span 7; }
+      .span-6 { grid-column: span 6; }
+      .span-5 { grid-column: span 5; }
+      .span-4 { grid-column: span 4; }
+    }
+
+    .bento-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      min-height: 228px;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-card);
+    }
+
+    .bento-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+      color: var(--accent);
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .bento-card:hover .bento-icon {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .bento-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .bento-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .bento-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 10px;
+    }
+
+    .bento-desc {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      line-height: 1.62;
+    }
+
+    /* Interactive Folder Color Preview */
+    .folder-demo {
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .folder-preview-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .folder-preview-chip svg {
+      width: 26px;
+      height: 26px;
+      transition: color 0.2s ease, fill 0.2s ease;
+    }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .color-swatch:hover {
+      transform: scale(1.12);
+    }
+
+    .color-swatch.active {
+      border-color: var(--text);
+      transform: scale(1.12);
+    }
+
+    .swatch-hex {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      min-width: 58px;
+      text-align: right;
+    }
+
+    /* Split Chunk Diagram */
+    .split-diagram {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chunk-block {
+      flex: 1;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      color: var(--text-secondary);
+    }
+
+    .chunk-block.active {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    /* Highlighted Zero Ads / Zero Paywall card */
+    .bento-card.bento-manifesto {
+      border-color: var(--accent-border);
+      background: linear-gradient(135deg, var(--accent-soft) 0%, var(--bg-glass) 58%);
+    }
+
+    .manifesto-stat {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .manifesto-stat span {
+      color: var(--accent);
+    }
+
+    /* Vault visual pill */
+    .cipher-strip {
+      margin-top: 22px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent-text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ============================================================
+       SECTION 3 — HOW IT WORKS (3 STEPS)
+    ============================================================ */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      position: relative;
+    }
+
+    @media (min-width: 900px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+
+      .steps-grid::before {
+        content: "";
+        position: absolute;
+        top: 52px;
+        left: 12%;
+        right: 12%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--accent-border), var(--border-strong), var(--accent-border), transparent);
+        z-index: 0;
+      }
+    }
+
+    .step-card {
+      position: relative;
+      z-index: 1;
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .step-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--accent-border);
+      background: var(--bg-elevated);
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-text);
+      box-shadow: 0 0 24px var(--accent-glow);
+    }
+
+    .step-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--text-muted);
+    }
+
+    .step-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .step-desc {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      line-height: 1.64;
+    }
+
+    /* ============================================================
+       SECTION 4 — SCREENSHOT GALLERY (CLEARLY MARKED PLACEHOLDERS)
+    ============================================================ */
+    .gallery-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px dashed var(--border-strong);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .gallery-track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+
+    @media (min-width: 1024px) {
+      .gallery-track {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        overflow-x: visible;
+        padding-bottom: 0;
+        gap: 16px;
+      }
+    }
+
+    .shot-slot {
+      flex: 0 0 232px;
+      scroll-snap-align: start;
+      border-radius: 26px;
+      border: 1.5px dashed var(--border-strong);
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 10px,
+          var(--placeholder-hatch) 10px,
+          var(--placeholder-hatch) 11px
+        ),
+        var(--bg-elevated);
+      aspect-ratio: 9 / 19;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      position: relative;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    @media (min-width: 1024px) {
+      .shot-slot {
+        flex: auto;
+        width: 100%;
+      }
+    }
+
+    .shot-slot:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(229, 57, 53, 0.12);
+    }
+
+    .shot-slot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .shot-tag {
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 0.56rem;
+    }
+
+    .shot-wireframe {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 0;
+      text-align: center;
+    }
+
+    .shot-wireframe-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-glass-strong);
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+    }
+
+    .shot-wireframe-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .shot-skeleton {
+      width: 78%;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .shot-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border-strong);
+    }
+
+    .shot-bar.short {
+      width: 56%;
+      margin: 0 auto;
+    }
+
+    .shot-bar.red {
+      width: 40%;
+      margin: 0 auto;
+      background: var(--accent-border);
+    }
+
+    .shot-caption-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .shot-caption-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--text-muted);
+    }
+
+    /* ============================================================
+       SECTION 5 — TECH STACK
+    ============================================================ */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .stack-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .stack-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .stack-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stack-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+    }
+
+    .stack-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stack-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .stack-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+    }
+
+    .stack-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .workflow-strip {
+      margin-top: 20px;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .workflow-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .workflow-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mono-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+    }
+
+    /* ============================================================
+       SECTION 6 — ABOUT ME
+    ============================================================ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .about-grid {
+        grid-template-columns: 0.38fr 0.62fr;
+        gap: 44px;
+      }
+    }
+
+    .identity-card {
+      padding: 32px 28px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .monogram {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      border: 1px solid var(--accent-border);
+      background: radial-gradient(circle at 30% 25%, var(--accent-soft), transparent 70%), var(--bg-elevated);
+      display: grid;
+      place-items: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      box-shadow: 0 0 42px var(--accent-glow);
+    }
+
+    .monogram span {
+      color: var(--accent);
+    }
+
+    .identity-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .identity-handle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent-text);
+      margin-top: 4px;
+    }
+
+    .identity-facts {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .fact-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fact-row svg {
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .about-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .about-copy p {
+      font-size: clamp(1rem, 1.3vw, 1.08rem);
+      color: var(--text-secondary);
+      line-height: 1.72;
+    }
+
+    .about-copy strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .other-builds {
+      margin-top: 14px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .other-builds-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .other-builds-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .other-builds-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .mini-project {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mini-project-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .mini-project-stack {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--accent-text);
+    }
+
+    .mini-project-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* ============================================================
+       SECTION 7 — PRIVACY, FAQ & CONTACT
+    ============================================================ */
+    .pfc-top {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    @media (min-width: 960px) {
+      .pfc-top {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 24px;
+      }
+    }
+
+    .privacy-panel {
+      padding: 30px 28px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .panel-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .panel-title svg {
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+    }
+
+    .privacy-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .privacy-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    .privacy-list svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent-text);
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .contact-panel {
+      padding: 30px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .contact-item:hover {
+      border-color: var(--accent-border);
+      background: var(--bg-subtle-hover);
+    }
+
+    .contact-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .contact-left svg {
+      width: 17px;
+      height: 17px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .contact-kind {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .contact-value {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .copy-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      flex-shrink: 0;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* FAQ Accordion */
+    .faq-heading {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--bg-glass);
+      overflow: hidden;
+      transition: border-color 0.22s ease;
+    }
+
+    .faq-item.open {
+      border-color: var(--accent-border);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      text-align: left;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .faq-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.26s ease, color 0.26s ease;
+    }
+
+    .faq-item.open .faq-chevron {
+      transform: rotate(45deg);
+      color: var(--accent);
+    }
+
+    .faq-answer-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+
+    .faq-item.open .faq-answer-wrap {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-answer {
+      overflow: hidden;
+    }
+
+    .faq-answer p {
+      padding: 0 22px 20px;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       SECTION 8 — FOOTER
+    ============================================================ */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 44px 0 48px;
+      background: var(--bg);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 22px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    .footer-disclaimer {
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-disclaimer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .affiliation-note {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .affiliation-note strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .copyright {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       LIGHTBOX MODAL (GALLERY PLACEHOLDER PREVIEW)
+    ============================================================ */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-dialog {
+      width: 100%;
+      max-width: 440px;
+      border-radius: 26px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lightbox-index {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+    }
+
+    .lightbox-preview {
+      border-radius: 20px;
+      border: 1.5px dashed var(--border-strong);
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 12px,
+          var(--placeholder-hatch) 12px,
+          var(--placeholder-hatch) 13px
+        ),
+        var(--bg);
+      padding: 46px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox-preview p {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      max-width: 280px;
+    }
+
+    .lightbox-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .lightbox-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 24px);
+      z-index: 2500;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ============================================================
+       SCROLL REVEALS
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       REDUCED MOTION SUPPORT
+    ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .flying-file {
+        display: none !important;
+      }
+
+      .cloud-pulse-ring {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="FreeDrive by Amanulla Emon — Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M6.5 17.5h11a4 4 0 0 0 .7-7.93A5.2 5.2 0 0 0 8.1 8.4a3.6 3.6 0 0 0-1.6 9.1Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M12 16v-5.5m0 0L9.5 13M12 10.5l2.5 2.5" stroke="#E53935" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>FreeDrive</span>
+        <span class="brand-sub">/ Amon</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a class="nav-link" href="#features">Features</a></li>
+          <li><a class="nav-link" href="#how-it-works">How it works</a></li>
+          <li><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li><a class="nav-link" href="#tech-stack">Stack</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#faq">Privacy &amp; FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light mode" aria-pressed="false" title="Toggle light/dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+          </svg>
+        </button>
+
+        <a href="https://github.com/amanullaemon04/FreeDrive/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm nav-cta-desktop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download APK
+        </a>
+
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg id="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg id="menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" style="display:none;">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+      <ul>
+        <li><a class="mobile-nav-link" href="#features">Features</a></li>
+        <li><a class="mobile-nav-link" href="#how-it-works">How it works</a></li>
+        <li><a class="mobile-nav-link" href="#gallery">Gallery</a></li>
+        <li><a class="mobile-nav-link" href="#tech-stack">Tech Stack</a></li>
+        <li><a class="mobile-nav-link" href="#about">About Me</a></li>
+        <li><a class="mobile-nav-link" href="#faq">Privacy &amp; FAQ</a></li>
+        <li><a class="mobile-nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <a href="https://github.com/amanullaemon04/FreeDrive/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        Download APK
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ============================================================
+         SECTION 1: HERO
+    ============================================================ -->
+    <section class="hero" id="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-dots"></div>
+        <div class="hero-glow"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge reveal">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Android &middot; Kotlin &middot; TDLib &middot; By Amanulla Emon</span>
+          </div>
+
+          <h1 class="hero-title reveal" style="--reveal-delay: 60ms;">
+            Your Telegram.<br>
+            Rebuilt as a <span class="accent-word">cloud drive</span>.
+          </h1>
+
+          <p class="hero-tagline reveal" style="--reveal-delay: 120ms;">
+            <strong>FreeDrive</strong> is a free, ad-free Android app that turns your own Telegram account into structured cloud storage—with unlimited custom-colored folders, an AES-256 vault, large-file splitting, and automatic backups. Zero paywall.
+          </p>
+
+          <div class="hero-cta-row reveal" style="--reveal-delay: 180ms;">
+            <a href="https://github.com/amanullaemon04/FreeDrive/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download APK
+            </a>
+            <a href="#features" class="btn btn-secondary">
+              View Features
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-meta-row reveal" style="--reveal-delay: 240ms;">
+            <span class="hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              AES-256 Vault
+            </span>
+            <span class="hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <line x1="5" y1="5" x2="19" y2="19"/>
+              </svg>
+              No Ads &middot; No Paywall
+            </span>
+            <span class="hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+              Direct TDLib Engine
+            </span>
+          </div>
+        </div>
+
+        <!-- Animated Files Flying Into Cloud + Interactive AMOLED Phone Preview -->
+        <div class="hero-stage reveal" style="--reveal-delay: 140ms;">
+          <!-- Dashed Bezier Flight Paths + Cloud Pulse Rings -->
+          <div class="cloud-flight-layer" aria-hidden="true">
+            <svg class="cloud-flight-svg" viewBox="0 0 560 560" fill="none">
+              <path class="flight-track" d="M 38 395 C 95 270, 180 155, 252 110"/>
+              <path class="flight-track" d="M 55 182 C 120 140, 185 118, 250 106"/>
+              <path class="flight-track" d="M 522 355 C 460 250, 382 148, 308 110"/>
+              <path class="flight-track" d="M 505 162 C 440 128, 378 112, 310 106"/>
+              <circle class="cloud-pulse-ring" cx="280" cy="104" r="38"/>
+              <circle class="cloud-pulse-ring delay" cx="280" cy="104" r="38"/>
+            </svg>
+          </div>
+
+          <!-- Flying Geometric File Cards -->
+          <div class="flying-file f1" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            archive.zip
+          </div>
+          <div class="flying-file f2" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            photos.raw
+          </div>
+          <div class="flying-file f3" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            vault.enc
+          </div>
+          <div class="flying-file f4" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            video.part1
+          </div>
+
+          <!-- Cloud Ingestion Node -->
+          <div class="cloud-node" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+              <path d="M6.5 17.5h11a4 4 0 0 0 .7-7.93A5.2 5.2 0 0 0 8.1 8.4a3.6 3.6 0 0 0-1.6 9.1Z"/>
+            </svg>
+            <span>Telegram Cloud &middot; TDLib</span>
+          </div>
+
+          <!-- Interactive Phone Mockup -->
+          <div class="phone-wrap">
+            <div class="phone-frame">
+              <div class="phone-screen" aria-label="Interactive FreeDrive app interface preview">
+                <div class="phone-status" aria-hidden="true">
+                  <span>09:41</span>
+                  <span class="phone-punch"></span>
+                  <span>LTE &middot; 100%</span>
+                </div>
+
+                <div class="phone-appbar">
+                  <div class="phone-app-title">
+                    <span class="phone-dot" aria-hidden="true"></span>
+                    <span>FreeDrive</span>
+                  </div>
+                  <span class="phone-chip">TDLib</span>
+                </div>
+
+                <div class="phone-search" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <span>Search folders &amp; channels</span>
+                </div>
+
+                <!-- Tab 1: Files -->
+                <div class="phone-panel active" id="panel-files" role="tabpanel" aria-labelledby="tab-files">
+                  <div class="mock-row">
+                    <div class="mock-icon" style="color:#E53935; border-color: rgba(229,57,53,0.35); background: rgba(229,57,53,0.10);">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    </div>
+                    <div class="mock-meta">
+                      <div class="mock-title">University Notes</div>
+                      <div class="mock-sub">CUSTOM COLOR &middot; #E53935</div>
+                    </div>
+                  </div>
+                  <div class="mock-row">
+                    <div class="mock-icon" style="color:#E4E4E7;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    </div>
+                    <div class="mock-meta">
+                      <div class="mock-title">Design Assets</div>
+                      <div class="mock-sub">UNLIMITED NESTED FOLDERS</div>
+                    </div>
+                  </div>
+                  <div class="mock-row">
+                    <div class="mock-icon" style="color:#94A3B8;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    </div>
+                    <div class="mock-meta">
+                      <div class="mock-title">Linked Channel</div>
+                      <div class="mock-sub">GROUP / CHANNEL SYNC</div>
+                    </div>
+                  </div>
+                  <div class="mock-row">
+                    <div class="mock-icon" style="color:#F0625D;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+                    </div>
+                    <div class="mock-meta">
+                      <div class="mock-title">Split Archive</div>
+                      <div class="mock-sub">MULTI-PART UPLOAD</div>
+                      <div class="mock-bar"><div class="mock-bar-fill"></div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tab 2: Vault -->
+                <div class="phone-panel" id="panel-vault" role="tabpanel" aria-labelledby="tab-vault">
+                  <div class="mock-vault-hero">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <div class="mock-title">Private Vault</div>
+                    <div class="mock-sub">AES-256 ENCRYPTED LAYER</div>
+                  </div>
+                  <div class="mock-row">
+                    <div class="mock-icon" style="color:#E53935;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <div class="mock-meta">
+                      <div class="mock-title">Identity Documents</div>
+                      <div class="mock-sub">ENCRYPTED BEFORE UPLOAD</div>
+                    </div>
+                  </div>
+                  <div class="mock-row">
+                    <div class="mock-icon" style="color:#A1A1AA;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </div>
+                    <div class="mock-meta">
+                      <div class="mock-title">Recovery Keys</div>
+                      <div class="mock-sub">LOCKED &middot; ZERO ADS</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tab 3: Backup -->
+                <div class="phone-panel" id="panel-backup" role="tabpanel" aria-labelledby="tab-backup">
+                  <div class="mock-row">
+                    <div class="mock-icon" style="color:#E53935;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    </div>
+                    <div class="mock-meta">
+                      <div class="mock-title">Camera Roll</div>
+                      <div class="mock-sub">AUTO-BACKUP ENABLED</div>
+                    </div>
+                    <span class="mock-toggle" aria-hidden="true"></span>
+                  </div>
+                  <div class="mock-row">
+                    <div class="mock-icon" style="color:#E53935;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    </div>
+                    <div class="mock-meta">
+                      <div class="mock-title">Documents</div>
+                      <div class="mock-sub">AUTO-BACKUP ENABLED</div>
+                    </div>
+                    <span class="mock-toggle" aria-hidden="true"></span>
+                  </div>
+                  <div class="mock-row">
+                    <div class="mock-icon" style="color:#71717A;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg>
+                    </div>
+                    <div class="mock-meta">
+                      <div class="mock-title">Downloads</div>
+                      <div class="mock-sub">MANUAL ONLY</div>
+                    </div>
+                    <span class="mock-toggle off" aria-hidden="true"></span>
+                  </div>
+                  <div class="mock-row">
+                    <div class="mock-icon" style="color:#A1A1AA;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                    </div>
+                    <div class="mock-meta">
+                      <div class="mock-title">Smart Queue</div>
+                      <div class="mock-sub">BACKGROUND SYNC</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Interactive Bottom Nav -->
+                <div class="phone-bottom-nav" role="tablist" aria-label="Mockup screens">
+                  <button type="button" class="phone-tab active" role="tab" id="tab-files" aria-selected="true" aria-controls="panel-files" data-panel="panel-files">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    <span>Files</span>
+                  </button>
+                  <button type="button" class="phone-tab" role="tab" id="tab-vault" aria-selected="false" aria-controls="panel-vault" data-panel="panel-vault">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span>Vault</span>
+                  </button>
+                  <button type="button" class="phone-tab" role="tab" id="tab-backup" aria-selected="false" aria-controls="panel-backup" data-panel="panel-backup">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                    <span>Backup</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p class="phone-caption">Interactive UI Mockup &middot; Tap tabs to explore</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 2: FEATURES (BENTO GRID)
+    ============================================================ -->
+    <section id="features" class="section-divider">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">01 / Features</div>
+          <h2 class="section-title">Everything a real cloud drive needs. None of the rent.</h2>
+          <p class="section-subtitle">
+            Telegram gives you durable message-based storage. FreeDrive adds the folder structure, encryption layer, and automation that turn it into a daily workspace.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1: Unlimited Folders & Custom Colors (span 7) -->
+          <article class="glass-card bento-card span-7 reveal">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                </svg>
+              </div>
+              <div class="bento-label">Organization</div>
+              <h3 class="bento-title">Unlimited folders &amp; custom colors</h3>
+              <p class="bento-desc">
+                Build deep, tidy hierarchies for study material, project builds, photos, and personal documents without hitting artificial folder caps. Assign custom colors to visually separate workspaces at a glance.
+              </p>
+            </div>
+
+            <div class="folder-demo" aria-label="Interactive folder color preview">
+              <div class="folder-preview-chip">
+                <svg id="demo-folder-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" style="color:#E53935;">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" fill-opacity="0.22"/>
+                </svg>
+                <span id="demo-folder-name">Semester Archive</span>
+              </div>
+              <div class="swatch-row" role="group" aria-label="Choose a preview folder color">
+                <button type="button" class="color-swatch active" style="background:#E53935;" data-color="#E53935" data-label="Semester Archive" aria-label="Signal Red #E53935"></button>
+                <button type="button" class="color-swatch" style="background:#F5F5F7;" data-color="#F5F5F7" data-label="Clean Docs" aria-label="Pure White #F5F5F7"></button>
+                <button type="button" class="color-swatch" style="background:#94A3B8;" data-color="#94A3B8" data-label="Workspaces" aria-label="Slate #94A3B8"></button>
+                <button type="button" class="color-swatch" style="background:#38BDF8;" data-color="#38BDF8" data-label="Media Vault" aria-label="Ice Blue #38BDF8"></button>
+                <button type="button" class="color-swatch" style="background:#F59E0B;" data-color="#F59E0B" data-label="Backups" aria-label="Amber #F59E0B"></button>
+                <span class="swatch-hex" id="demo-hex">#E53935</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: AES-256 Vault (span 5) -->
+          <article class="glass-card bento-card span-5 reveal" style="--reveal-delay: 80ms;">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </div>
+              <div class="bento-label">Protection</div>
+              <h3 class="bento-title">AES-256 encrypted vault</h3>
+              <p class="bento-desc">
+                Keep sensitive documents behind a dedicated vault secured with AES-256 encryption so private files receive an extra layer of protection before resting in cloud storage.
+              </p>
+            </div>
+            <div class="cipher-strip" aria-hidden="true">
+              <span>CIPHER // AES-256</span>
+              <span>LOCKED</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Linking Groups & Channels (span 4) -->
+          <article class="glass-card bento-card span-4 reveal">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                </svg>
+              </div>
+              <div class="bento-label">Connections</div>
+              <h3 class="bento-title">Link groups &amp; channels</h3>
+              <p class="bento-desc">
+                Connect your existing Telegram groups and channels directly into FreeDrive to browse, group, and route uploads cleanly by purpose.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 4: Large-File Splitting (span 4) -->
+          <article class="glass-card bento-card span-4 reveal" style="--reveal-delay: 80ms;">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 3h5v5"/>
+                  <path d="M8 3H3v5"/>
+                  <path d="M12 22v-8.3a4 4 0 0 0-1.17-2.83L3 3"/>
+                  <path d="m15 9 6-6"/>
+                </svg>
+              </div>
+              <div class="bento-label">Transfers</div>
+              <h3 class="bento-title">Large-file splitting</h3>
+              <p class="bento-desc">
+                Automatically break oversized files into sequential parts that fit Telegram's single-file upload ceiling, keeping large backups manageable inside the app.
+              </p>
+            </div>
+            <div class="split-diagram" aria-hidden="true">
+              <div class="chunk-block active">Part 01</div>
+              <div class="chunk-block">Part 02</div>
+              <div class="chunk-block">Part 03</div>
+            </div>
+          </article>
+
+          <!-- Card 5: Auto-Backup (span 4) -->
+          <article class="glass-card bento-card span-4 reveal" style="--reveal-delay: 140ms;">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 4 23 10 17 10"/>
+                  <polyline points="1 20 1 14 7 14"/>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                </svg>
+              </div>
+              <div class="bento-label">Automation</div>
+              <h3 class="bento-title">Auto-backup</h3>
+              <p class="bento-desc">
+                Select the device folders you care about and let FreeDrive keep new photos, documents, and archives backed up automatically to your own cloud.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 6: Direct TDLib & Local Room Index (span 6) -->
+          <article class="glass-card bento-card span-6 reveal">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                </svg>
+              </div>
+              <div class="bento-label">Architecture</div>
+              <h3 class="bento-title">Powered directly by TDLib &amp; Room</h3>
+              <p class="bento-desc">
+                No middleman file-hosting backend sitting between your phone and Telegram. TDLib speaks directly with Telegram's protocol while Room keeps folder metadata responsive offline.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 7: Zero Ads / Zero Paywall (span 6) -->
+          <article class="glass-card bento-card bento-manifesto span-6 reveal" style="--reveal-delay: 80ms;">
+            <div>
+              <div class="bento-label">Philosophy</div>
+              <div class="manifesto-stat">No ads. <span>No paywall.</span></div>
+              <p class="bento-desc">
+                Built as a free tool without banner ads, locked folder tiers, or surprise subscriptions. Every implemented feature ships directly in the APK for everyone.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 3: HOW IT WORKS
+    ============================================================ -->
+    <section id="how-it-works" class="section-divider">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">02 / How it works</div>
+          <h2 class="section-title">Three steps. Your account stays yours.</h2>
+          <p class="section-subtitle">
+            No new cloud account to register and no proprietary storage silo to worry about leaving behind.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="glass-card step-card reveal">
+            <div class="step-top">
+              <div class="step-num">01</div>
+              <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                <polyline points="10 17 15 12 10 7"/>
+                <line x1="15" y1="12" x2="3" y2="12"/>
+              </svg>
+            </div>
+            <h3 class="step-title">Log in with Telegram</h3>
+            <p class="step-desc">
+              Sign in directly through TDLib using your own Telegram account. Authentication stays between your device and Telegram—no separate FreeDrive server login is required.
+            </p>
+          </article>
+
+          <article class="glass-card step-card reveal" style="--reveal-delay: 100ms;">
+            <div class="step-top">
+              <div class="step-num">02</div>
+              <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <h3 class="step-title">Upload</h3>
+            <p class="step-desc">
+              Create unlimited colored folders, link groups or channels, enable auto-backup, split large files automatically, or route sensitive documents into the AES-256 vault.
+            </p>
+          </article>
+
+          <article class="glass-card step-card reveal" style="--reveal-delay: 200ms;">
+            <div class="step-top">
+              <div class="step-num">03</div>
+              <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6.5 17.5h11a4 4 0 0 0 .7-7.93A5.2 5.2 0 0 0 8.1 8.4a3.6 3.6 0 0 0-1.6 9.1Z"/>
+              </svg>
+            </div>
+            <h3 class="step-title">Access anywhere</h3>
+            <p class="step-desc">
+              Because files reside in your own Telegram account, they stay reachable whenever you sign in with FreeDrive—and regular non-encrypted uploads remain visible directly inside Telegram as well.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 4: SCREENSHOT GALLERY (PLACEHOLDERS)
+    ============================================================ -->
+    <section id="gallery" class="section-divider">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">03 / Screenshot Gallery</div>
+          <h2 class="section-title">Inside the app</h2>
+          <p class="section-subtitle">
+            Reserved portrait frames for real FreeDrive captures. Select any slot to preview the frame layout or swap each button block with an actual <code>&lt;img&gt;</code> asset when screenshots are ready.
+          </p>
+          <div class="gallery-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <line x1="9" y1="3" x2="9" y2="21"/>
+            </svg>
+            Placeholder frames only &middot; 9:19 Android portrait aspect
+          </div>
+        </div>
+
+        <div class="gallery-track" role="region" aria-label="FreeDrive screenshot placeholders">
+          <!-- SCREENSHOT PLACEHOLDER 01: Replace button interior with <img src="screenshots/01-home.png" alt="FreeDrive home folders screen"> -->
+          <button type="button" class="shot-slot reveal" data-index="0" data-title="Home &amp; Folders" data-slot="SLOT 01" data-desc="Replace this placeholder with a capture of the FreeDrive home screen displaying unlimited folders and Material 3 navigation.">
+            <div class="shot-slot-top">
+              <span>SLOT 01</span>
+              <span class="shot-tag">Placeholder</span>
+            </div>
+            <div class="shot-wireframe" aria-hidden="true">
+              <div class="shot-wireframe-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div class="shot-skeleton">
+                <div class="shot-bar"></div>
+                <div class="shot-bar short"></div>
+                <div class="shot-bar red"></div>
+              </div>
+            </div>
+            <div>
+              <div class="shot-caption-title">Home &amp; Folders</div>
+              <div class="shot-caption-sub">Add 01-home.png</div>
+            </div>
+          </button>
+
+          <!-- SCREENSHOT PLACEHOLDER 02: Replace with 02-colors.png -->
+          <button type="button" class="shot-slot reveal" style="--reveal-delay: 50ms;" data-index="1" data-title="Custom Folder Colors" data-slot="SLOT 02" data-desc="Replace this placeholder with a screenshot highlighting custom color tags and folder customization controls.">
+            <div class="shot-slot-top">
+              <span>SLOT 02</span>
+              <span class="shot-tag">Placeholder</span>
+            </div>
+            <div class="shot-wireframe" aria-hidden="true">
+              <div class="shot-wireframe-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+              </div>
+              <div class="shot-skeleton">
+                <div class="shot-bar"></div>
+                <div class="shot-bar red"></div>
+                <div class="shot-bar short"></div>
+              </div>
+            </div>
+            <div>
+              <div class="shot-caption-title">Custom Colors</div>
+              <div class="shot-caption-sub">Add 02-colors.png</div>
+            </div>
+          </button>
+
+          <!-- SCREENSHOT PLACEHOLDER 03: Replace with 03-channels.png -->
+          <button type="button" class="shot-slot reveal" style="--reveal-delay: 100ms;" data-index="2" data-title="Linked Channels" data-slot="SLOT 03" data-desc="Replace this placeholder with a screenshot showing linked Telegram groups and channels mapped inside FreeDrive.">
+            <div class="shot-slot-top">
+              <span>SLOT 03</span>
+              <span class="shot-tag">Placeholder</span>
+            </div>
+            <div class="shot-wireframe" aria-hidden="true">
+              <div class="shot-wireframe-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </div>
+              <div class="shot-skeleton">
+                <div class="shot-bar short"></div>
+                <div class="shot-bar"></div>
+                <div class="shot-bar red"></div>
+              </div>
+            </div>
+            <div>
+              <div class="shot-caption-title">Linked Channels</div>
+              <div class="shot-caption-sub">Add 03-channels.png</div>
+            </div>
+          </button>
+
+          <!-- SCREENSHOT PLACEHOLDER 04: Replace with 04-vault.png -->
+          <button type="button" class="shot-slot reveal" style="--reveal-delay: 150ms;" data-index="3" data-title="AES-256 Vault" data-slot="SLOT 04" data-desc="Replace this placeholder with a screenshot of the locked Private Vault interface and encrypted file list.">
+            <div class="shot-slot-top">
+              <span>SLOT 04</span>
+              <span class="shot-tag">Placeholder</span>
+            </div>
+            <div class="shot-wireframe" aria-hidden="true">
+              <div class="shot-wireframe-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <div class="shot-skeleton">
+                <div class="shot-bar red"></div>
+                <div class="shot-bar"></div>
+                <div class="shot-bar short"></div>
+              </div>
+            </div>
+            <div>
+              <div class="shot-caption-title">AES-256 Vault</div>
+              <div class="shot-caption-sub">Add 04-vault.png</div>
+            </div>
+          </button>
+
+          <!-- SCREENSHOT PLACEHOLDER 05: Replace with 05-backup.png -->
+          <button type="button" class="shot-slot reveal" style="--reveal-delay: 200ms;" data-index="4" data-title="Auto-Backup &amp; Splitting" data-slot="SLOT 05" data-desc="Replace this placeholder with a capture showing backup rules or a multi-part large-file transfer queue.">
+            <div class="shot-slot-top">
+              <span>SLOT 05</span>
+              <span class="shot-tag">Placeholder</span>
+            </div>
+            <div class="shot-wireframe" aria-hidden="true">
+              <div class="shot-wireframe-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              </div>
+              <div class="shot-skeleton">
+                <div class="shot-bar"></div>
+                <div class="shot-bar short"></div>
+                <div class="shot-bar red"></div>
+              </div>
+            </div>
+            <div>
+              <div class="shot-caption-title">Auto-Backup</div>
+              <div class="shot-caption-sub">Add 05-backup.png</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 5: TECH STACK
+    ============================================================ -->
+    <section id="tech-stack" class="section-divider">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">04 / Tech Stack</div>
+          <h2 class="section-title">Modern native Android, built lean.</h2>
+          <p class="section-subtitle">
+            Every layer favors native performance, predictable state, and direct protocol access over heavy cross-platform wrappers.
+          </p>
+        </div>
+
+        <div class="stack-grid">
+          <article class="glass-card stack-card reveal">
+            <div class="stack-head">
+              <h3 class="stack-name">Kotlin</h3>
+              <span class="stack-badge">Language</span>
+            </div>
+            <p class="stack-desc">Null-safe, coroutine-first Android development for async transfers, background tasks, and clean architecture.</p>
+          </article>
+
+          <article class="glass-card stack-card reveal" style="--reveal-delay: 50ms;">
+            <div class="stack-head">
+              <h3 class="stack-name">Jetpack Compose</h3>
+              <span class="stack-badge">UI Toolkit</span>
+            </div>
+            <p class="stack-desc">Declarative screens, reactive transfer states, and smooth high-refresh animations without legacy XML overhead.</p>
+          </article>
+
+          <article class="glass-card stack-card reveal" style="--reveal-delay: 100ms;">
+            <div class="stack-head">
+              <h3 class="stack-name">Material 3</h3>
+              <span class="stack-badge">Design System</span>
+            </div>
+            <p class="stack-desc">Consistent navigation patterns, tonal elevation, adaptive theming, and accessible touch targets across Android devices.</p>
+          </article>
+
+          <article class="glass-card stack-card reveal">
+            <div class="stack-head">
+              <h3 class="stack-name">TDLib</h3>
+              <span class="stack-badge">Sync Engine</span>
+            </div>
+            <p class="stack-desc">Telegram's official native database library handling direct authentication, encryption protocol, and cloud file transport.</p>
+          </article>
+
+          <article class="glass-card stack-card reveal" style="--reveal-delay: 50ms;">
+            <div class="stack-head">
+              <h3 class="stack-name">Room</h3>
+              <span class="stack-badge">Local DB</span>
+            </div>
+            <p class="stack-desc">Structured SQLite persistence keeping custom folders, color metadata, and local state instant and queryable offline.</p>
+          </article>
+
+          <article class="glass-card stack-card reveal" style="--reveal-delay: 100ms;">
+            <div class="stack-head">
+              <h3 class="stack-name">AES-256</h3>
+              <span class="stack-badge">Security</span>
+            </div>
+            <p class="stack-desc">Strong symmetric encryption backing the dedicated Private Vault for sensitive files before storage.</p>
+          </article>
+        </div>
+
+        <div class="glass-card workflow-strip reveal" style="--reveal-delay: 120ms;">
+          <span class="workflow-label">Build &amp; Release Pipeline</span>
+          <div class="workflow-pills">
+            <span class="mono-pill">Termux</span>
+            <span class="mono-pill">GitHub</span>
+            <span class="mono-pill">GitHub Actions CI/CD</span>
+            <span class="mono-pill">GitHub Releases</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 6: ABOUT ME
+    ============================================================ -->
+    <section id="about" class="section-divider">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">05 / About Me</div>
+          <h2 class="section-title">Independent builder out of Dhaka.</h2>
+        </div>
+
+        <div class="about-grid">
+          <aside class="glass-card identity-card reveal">
+            <div class="monogram" aria-hidden="true">A<span>E</span></div>
+            <div>
+              <div class="identity-name">Amanulla Emon (Amon)</div>
+              <div class="identity-handle">@amanullaemon04</div>
+            </div>
+            <div class="identity-facts">
+              <div class="fact-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Dhaka, Bangladesh</span>
+              </div>
+              <div class="fact-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+                <span>BSS in Japanese Studies, University of Dhaka</span>
+              </div>
+              <div class="fact-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="5" y="2" width="14" height="20" rx="2"/>
+                  <line x1="12" y1="18" x2="12.01" y2="18"/>
+                </svg>
+                <span>Self-driven Android Developer</span>
+              </div>
+            </div>
+          </aside>
+
+          <div class="about-copy reveal" style="--reveal-delay: 80ms;">
+            <p>
+              I am <strong>Amanulla Emon (Amon)</strong>, an undergraduate pursuing a BSS in <strong>Japanese Studies at the University of Dhaka</strong> and a self-driven Android app developer.
+            </p>
+            <p>
+              Most of the tools I build start from a straightforward frustration: everyday utilities locked behind subscriptions, clutter, or intrusive ads. FreeDrive grew out of that mindset—orchestrated with Kotlin, Jetpack Compose, and TDLib, often developed directly from an Android phone through Termux and compiled via GitHub Actions CI/CD.
+            </p>
+            <p>
+              Outside of building apps, I stay active on campus as a cadet with the Bangladesh National Cadet Corps (BNCC) and coordinate digital efforts for Badhan's voluntary blood donor unit at Zahurul Huq Hall.
+            </p>
+
+            <div class="other-builds">
+              <div class="other-builds-label">Other Selected Builds</div>
+              <div class="other-builds-grid">
+                <article class="glass-card mini-project">
+                  <h3 class="mini-project-title">Internet Speed Meter</h3>
+                  <div class="mini-project-stack">Kotlin &middot; Jetpack Compose &middot; Shizuku</div>
+                  <p class="mini-project-desc">Live notification bandwidth indicator, Wi-Fi/mobile usage history, and Shizuku power tools built via GitHub Actions.</p>
+                </article>
+                <article class="glass-card mini-project">
+                  <h3 class="mini-project-title">Jiboni (Badhan ZH)</h3>
+                  <div class="mini-project-stack">HTML / CSS / JS &middot; Supabase</div>
+                  <p class="mini-project-desc">Web-based blood donor directory and admin portal created for Zahurul Huq Hall's voluntary Badhan unit.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 7: PRIVACY, FAQ & CONTACT
+    ============================================================ -->
+    <section id="faq" class="section-divider">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">06 / Privacy, FAQ &amp; Contact</div>
+          <h2 class="section-title">Clear answers before you install.</h2>
+          <p class="section-subtitle">
+            Cloud storage runs on trust. Here is exactly how FreeDrive handles data, limits, and direct contact.
+          </p>
+        </div>
+
+        <div class="pfc-top">
+          <article class="glass-card privacy-panel reveal">
+            <h3 class="panel-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              Privacy Architecture
+            </h3>
+            <p class="bento-desc">
+              FreeDrive is designed as a direct client for your own Telegram account rather than a developer-operated cloud storage service.
+            </p>
+            <ul class="privacy-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Direct TDLib communication:</strong> Authentication and file transfers go directly between your Android device and Telegram's servers via TDLib.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>No developer-hosted file servers:</strong> FreeDrive does not copy your files or Telegram login credentials to a separate backend.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Zero ad SDKs or paywalls:</strong> There are no advertising trackers or subscription gates bundled into the app.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Platform caveat:</strong> Regular unencrypted uploads remain subject to Telegram's standard terms and account policies; use the AES-256 vault for sensitive files.</span>
+              </li>
+            </ul>
+          </article>
+
+          <aside class="glass-card contact-panel reveal" id="contact" style="--reveal-delay: 80ms;">
+            <h3 class="panel-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              Contact &amp; Links
+            </h3>
+
+            <div class="contact-list">
+              <div class="contact-item">
+                <a href="mailto:amanullaemon04@gmail.com" class="contact-left" aria-label="Email Amanulla Emon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  <div>
+                    <div class="contact-kind">Email</div>
+                    <div class="contact-value">amanullaemon04@gmail.com</div>
+                  </div>
+                </a>
+                <button type="button" class="copy-btn" id="copy-email-btn" data-copy="amanullaemon04@gmail.com">Copy</button>
+              </div>
+
+              <a href="https://github.com/amanullaemon04" target="_blank" rel="noopener noreferrer" class="contact-item">
+                <div class="contact-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                  <div>
+                    <div class="contact-kind">GitHub</div>
+                    <div class="contact-value">github.com/amanullaemon04</div>
+                  </div>
+                </div>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+
+              <a href="https://facebook.com/amanullaemon.5" target="_blank" rel="noopener noreferrer" class="contact-item">
+                <div class="contact-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                  <div>
+                    <div class="contact-kind">Facebook</div>
+                    <div class="contact-value">facebook.com/amanullaemon.5</div>
+                  </div>
+                </div>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+
+              <a href="https://t.me/amanullaemon" target="_blank" rel="noopener noreferrer" class="contact-item">
+                <div class="contact-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  <div>
+                    <div class="contact-kind">Telegram</div>
+                    <div class="contact-value">t.me/amanullaemon</div>
+                  </div>
+                </div>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+            </div>
+          </aside>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="reveal">
+          <h3 class="faq-heading">Frequently Asked Questions</h3>
+          <div class="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-1" id="faq-btn-1">
+                <span>Does FreeDrive store my files or Telegram login on a developer server?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="faq-answer-wrap" id="faq-1" role="region" aria-labelledby="faq-btn-1">
+                <div class="faq-answer">
+                  <p>No. FreeDrive connects directly to Telegram through TDLib on your device. Folder metadata and app preferences are cached locally using Room rather than sent to a custom file-hosting backend.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">
+                <span>Is FreeDrive genuinely free, with no ads or paid tiers?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="faq-answer-wrap" id="faq-2" role="region" aria-labelledby="faq-btn-2">
+                <div class="faq-answer">
+                  <p>Yes. FreeDrive is built without ads, locked features, or a paywall. Because your own Telegram account acts as the storage layer, you are not renting server capacity from the app developer.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">
+                <span>How does large-file splitting help with uploads?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="faq-answer-wrap" id="faq-3" role="region" aria-labelledby="faq-btn-3">
+                <div class="faq-answer">
+                  <p>Telegram enforces a per-file upload size limit. FreeDrive automatically divides oversized files into smaller sequential chunks for upload and manages them together so larger archives can still be stored cleanly.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-4" id="faq-btn-4">
+                <span>What happens to my files if I uninstall FreeDrive?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="faq-answer-wrap" id="faq-4" role="region" aria-labelledby="faq-btn-4">
+                <div class="faq-answer">
+                  <p>Your uploaded data remains inside your own Telegram account (and linked groups or channels). Uninstalling the app only removes the local Room database cache and session stored on that phone—reinstalling restores access after logging back in. Note that encrypted vault items generally require FreeDrive and your vault credentials to decrypt.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-5" id="faq-btn-5">
+                <span>How does the AES-256 vault work?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="faq-answer-wrap" id="faq-5" role="region" aria-labelledby="faq-btn-5">
+                <div class="faq-answer">
+                  <p>The vault applies AES-256 encryption to keep sensitive items separated and shielded inside an encrypted layer rather than sitting as plain readable files.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-6" id="faq-btn-6">
+                <span>Where should I download the FreeDrive APK?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="faq-answer-wrap" id="faq-6" role="region" aria-labelledby="faq-btn-6">
+                <div class="faq-answer">
+                  <p>Always grab APK builds directly from the official FreeDrive repository releases page on GitHub (<code>github.com/amanullaemon04/FreeDrive/releases</code>) rather than third-party mirror sites.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-7" id="faq-btn-7">
+                <span>Is FreeDrive official or affiliated with Telegram?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="faq-answer-wrap" id="faq-7" role="region" aria-labelledby="faq-btn-7">
+                <div class="faq-answer">
+                  <p>No. FreeDrive is an independent project built by Amanulla Emon (Amon). It uses Telegram's public TDLib library and is not affiliated with, endorsed by, or sponsored by Telegram.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       SECTION 8: FOOTER
+  ============================================================ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <a href="#hero" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <path d="M6.5 17.5h11a4 4 0 0 0 .7-7.93A5.2 5.2 0 0 0 8.1 8.4a3.6 3.6 0 0 0-1.6 9.1Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M12 16v-5.5m0 0L9.5 13M12 10.5l2.5 2.5" stroke="#E53935" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>FreeDrive</span>
+          <span class="brand-sub">/ Amanulla Emon</span>
+        </a>
+
+        <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#tech-stack">Tech Stack</a>
+          <a href="#about">About</a>
+          <a href="https://github.com/amanullaemon04/FreeDrive" target="_blank" rel="noopener noreferrer">Source Repo</a>
+          <a href="mailto:amanullaemon04@gmail.com">Email</a>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <p class="affiliation-note">
+          <strong>Disclaimer:</strong> FreeDrive is an independent Android app developed by Amanulla Emon (Amon) and is <strong>not affiliated with, endorsed by, or sponsored by Telegram</strong>.
+        </p>
+        <p class="copyright">&copy; 2026 Amanulla Emon &middot; Dhaka, BD</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       GALLERY LIGHTBOX MODAL
+  ============================================================ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+    <div class="lightbox-dialog">
+      <div class="lightbox-head">
+        <span class="lightbox-index" id="lightbox-slot">SLOT 01</span>
+        <button type="button" class="icon-btn" id="lightbox-close" aria-label="Close screenshot preview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-preview">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="color:var(--accent);" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <path d="m21 15-5-5L5 21"/>
+        </svg>
+        <p>Reserved 9:19 Android screenshot frame. Swap the corresponding button markup in index.html with an &lt;img&gt; element to display a live capture.</p>
+      </div>
+      <div>
+        <h3 class="lightbox-title" id="lightbox-title">Home &amp; Folders</h3>
+        <p class="lightbox-desc" id="lightbox-desc"></p>
+      </div>
+      <div class="lightbox-nav">
+        <button type="button" class="btn btn-secondary btn-sm" id="lightbox-prev">Previous</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="lightbox-next">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============================================================
+       JAVASCRIPT — VANILLA, ACCESSIBLE, ZERO DEPENDENCIES
+  ============================================================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      var root = document.documentElement;
+      var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function savePref(key, value) {
+        try {
+          localStorage.setItem(key, value);
+        } catch (e) {}
+      }
+
+      /* --------------------------------------------------------
+         1. THEME TOGGLE (AMOLED DARK DEFAULT / LIGHT MODE)
+      -------------------------------------------------------- */
+      var themeToggle = document.getElementById('theme-toggle');
+      var themeMeta = document.getElementById('theme-color-meta');
+
+      function applyTheme(theme) {
+        var next = theme === 'light' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        if (themeToggle) {
+          var isLight = next === 'light';
+          themeToggle.setAttribute('aria-pressed', String(isLight));
+          themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+        }
+        if (themeMeta) {
+          themeMeta.setAttribute('content', next === 'light' ? '#FAFAFA' : '#000000');
+        }
+      }
+
+      applyTheme(root.getAttribute('data-theme') || 'dark');
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+          var current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+          var next = current === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+          savePref('fd-theme', next);
+        });
+      }
+
+      /* --------------------------------------------------------
+         2. MOBILE MENU DRAWER
+      -------------------------------------------------------- */
+      var menuToggle = document.getElementById('menu-toggle');
+      var mobileDrawer = document.getElementById('mobile-drawer');
+      var menuIconOpen = document.getElementById('menu-icon-open');
+      var menuIconClose = document.getElementById('menu-icon-close');
+
+      function setMenuOpen(isOpen) {
+        if (!menuToggle || !mobileDrawer) return;
+        mobileDrawer.classList.toggle('open', isOpen);
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        if (menuIconOpen) menuIconOpen.style.display = isOpen ? 'none' : 'block';
+        if (menuIconClose) menuIconClose.style.display = isOpen ? 'block' : 'none';
+      }
+
+      if (menuToggle && mobileDrawer) {
+        menuToggle.addEventListener('click', function () {
+          setMenuOpen(!mobileDrawer.classList.contains('open'));
+        });
+
+        mobileDrawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            setMenuOpen(false);
+          });
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+            setMenuOpen(false);
+            menuToggle.focus();
+          }
+        });
+      }
+
+      /* --------------------------------------------------------
+         3. SCROLL PROGRESS BAR & STICKY HEADER STATE
+      -------------------------------------------------------- */
+      var siteHeader = document.getElementById('site-header');
+      var scrollProgress = document.getElementById('scroll-progress');
+      var ticking = false;
+
+      function updateScrollUI() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        if (siteHeader) {
+          siteHeader.classList.toggle('scrolled', scrollTop > 20);
+        }
+        if (scrollProgress) {
+          var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+          var ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+          scrollProgress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+        }
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          window.requestAnimationFrame(updateScrollUI);
+          ticking = true;
+        }
+      }, { passive: true });
+      updateScrollUI();
+
+      /* --------------------------------------------------------
+         4. INTERACTIVE HERO PHONE TABS
+      -------------------------------------------------------- */
+      var phoneTabs = Array.prototype.slice.call(document.querySelectorAll('.phone-tab'));
+      var phonePanels = Array.prototype.slice.call(document.querySelectorAll('.phone-panel'));
+
+      function activatePhoneTab(targetTab) {
+        var targetId = targetTab.getAttribute('data-panel');
+        phoneTabs.forEach(function (tab) {
+          var selected = tab === targetTab;
+          tab.classList.toggle('active', selected);
+          tab.setAttribute('aria-selected', String(selected));
+        });
+        phonePanels.forEach(function (panel) {
+          panel.classList.toggle('active', panel.id === targetId);
+        });
+      }
+
+      phoneTabs.forEach(function (tab, idx) {
+        tab.addEventListener('click', function () {
+          activatePhoneTab(tab);
+        });
+        tab.addEventListener('keydown', function (e) {
+          var nextIdx = -1;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % phoneTabs.length;
+          if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + phoneTabs.length) % phoneTabs.length;
+          if (nextIdx !== -1) {
+            e.preventDefault();
+            phoneTabs[nextIdx].focus();
+            activatePhoneTab(phoneTabs[nextIdx]);
+          }
+        });
+      });
+
+      /* --------------------------------------------------------
+         5. BENTO INTERACTIVE FOLDER COLOR PICKER
+      -------------------------------------------------------- */
+      var swatches = Array.prototype.slice.call(document.querySelectorAll('.color-swatch'));
+      var demoFolderIcon = document.getElementById('demo-folder-icon');
+      var demoFolderName = document.getElementById('demo-folder-name');
+      var demoHex = document.getElementById('demo-hex');
+
+      swatches.forEach(function (swatch) {
+        swatch.addEventListener('click', function () {
+          var hex = swatch.getAttribute('data-color');
+          var label = swatch.getAttribute('data-label');
+          swatches.forEach(function (s) { s.classList.remove('active'); });
+          swatch.classList.add('active');
+          if (demoFolderIcon) demoFolderIcon.style.color = hex;
+          if (demoFolderName) demoFolderName.textContent = label;
+          if (demoHex) demoHex.textContent = hex;
+        });
+      });
+
+      /* --------------------------------------------------------
+         6. FAQ ACCORDION
+      -------------------------------------------------------- */
+      var faqTriggers = Array.prototype.slice.call(document.querySelectorAll('.faq-trigger'));
+
+      faqTriggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          var item = trigger.closest('.faq-item');
+          var isOpen = item.classList.contains('open');
+          item.classList.toggle('open', !isOpen);
+          trigger.setAttribute('aria-expanded', String(!isOpen));
+        });
+      });
+
+      /* --------------------------------------------------------
+         7. SCREENSHOT GALLERY LIGHTBOX
+      -------------------------------------------------------- */
+      var shotSlots = Array.prototype.slice.call(document.querySelectorAll('.shot-slot'));
+      var lightbox = document.getElementById('lightbox');
+      var lightboxSlot = document.getElementById('lightbox-slot');
+      var lightboxTitle = document.getElementById('lightbox-title');
+      var lightboxDesc = document.getElementById('lightbox-desc');
+      var lightboxClose = document.getElementById('lightbox-close');
+      var lightboxPrev = document.getElementById('lightbox-prev');
+      var lightboxNext = document.getElementById('lightbox-next');
+      var activeShotIndex = 0;
+      var lastFocusedShot = null;
+
+      function renderLightbox(index) {
+        var safeIndex = (index + shotSlots.length) % shotSlots.length;
+        activeShotIndex = safeIndex;
+        var slot = shotSlots[safeIndex];
+        if (lightboxSlot) lightboxSlot.textContent = slot.getAttribute('data-slot') + ' — PLACEHOLDER';
+        if (lightboxTitle) lightboxTitle.textContent = slot.getAttribute('data-title');
+        if (lightboxDesc) lightboxDesc.textContent = slot.getAttribute('data-desc');
+      }
+
+      function openLightbox(index, triggerEl) {
+        if (!lightbox) return;
+        lastFocusedShot = triggerEl || document.activeElement;
+        renderLightbox(index);
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        if (lightboxClose) lightboxClose.focus();
+      }
+
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocusedShot && typeof lastFocusedShot.focus === 'function') {
+          lastFocusedShot.focus();
+        }
+      }
+
+      shotSlots.forEach(function (slot, idx) {
+        slot.addEventListener('click', function () {
+          openLightbox(idx, slot);
+        });
+      });
+
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightboxPrev) {
+        lightboxPrev.addEventListener('click', function () {
+          renderLightbox(activeShotIndex - 1);
+        });
+      }
+      if (lightboxNext) {
+        lightboxNext.addEventListener('click', function () {
+          renderLightbox(activeShotIndex + 1);
+        });
+      }
+      if (lightbox) {
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (!lightbox || !lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') renderLightbox(activeShotIndex - 1);
+        if (e.key === 'ArrowRight') renderLightbox(activeShotIndex + 1);
+      });
+
+      /* --------------------------------------------------------
+         8. COPY EMAIL WITH TOAST FEEDBACK
+      -------------------------------------------------------- */
+      var copyBtn = document.getElementById('copy-email-btn');
+      var toast = document.getElementById('toast');
+      var toastTimer = null;
+
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2600);
+      }
+
+      function fallbackCopy(text) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied ' + text);
+        } catch (err) {
+          showToast('Copy failed — email: ' + text);
+        }
+        document.body.removeChild(area);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var email = copyBtn.getAttribute('data-copy');
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(email).then(function () {
+              showToast('Copied ' + email);
+            }).catch(function () {
+              fallbackCopy(email);
+            });
+          } else {
+            fallbackCopy(email);
+          }
+        });
+      }
+
+      /* --------------------------------------------------------
+         9. SCROLL REVEALS & ACTIVE NAV SCROLL-SPY
+      -------------------------------------------------------- */
+      var revealItems = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealItems.forEach(function (el) { el.classList.add('visible'); });
+      } else {
+        var revealObserver = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+
+        revealItems.forEach(function (el) { revealObserver.observe(el); });
+      }
+
+      var spySections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+      var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.nav-link, .mobile-nav-link'));
+
+      if ('IntersectionObserver' in window && spySections.length) {
+        var spyObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = '#' + entry.target.id;
+              navAnchors.forEach(function (anchor) {
+                anchor.classList.toggle('active', anchor.getAttribute('href') === id);
+              });
+            }
+          });
+        }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+
+        spySections.forEach(function (section) { spyObserver.observe(section); });
+      }
+    })();
+  </script>
+</body>
+</html>
